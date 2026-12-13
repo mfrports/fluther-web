@@ -1,0 +1,62 @@
+/* Fluther's site: paper, ink, and the one colour, as in the app (Shared/Theme/Theme.swift). No fonts
+   or scripts are fetched from anywhere: the page asks nobody but its own server for anything. */
+:root {
+  --paper: #EDEAE4; --card: #F7F5F0; --ink: #1B1A18;
+  --ink2: rgba(27, 26, 24, .66); --ink3: rgba(27, 26, 24, .46); --hair: rgba(27, 26, 24, .09);
+  --glow: #6C35AE; --glow-wash: rgba(108, 53, 174, .10);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121110; --card: #1C1B19; --ink: #ECE8E1;
+    --ink2: rgba(236, 232, 225, .66); --ink3: rgba(236, 232, 225, .46); --hair: rgba(236, 232, 225, .10);
+    --glow: #C49BF2; --glow-wash: rgba(196, 155, 242, .16);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--glow); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+code { font: 14px ui-monospace, "SF Mono", Menlo, monospace; background: var(--glow-wash); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 22px/1 ui-serif, "New York", Charter, Georgia, serif; color: var(--ink); }
+.brand img { border-radius: 7px; }
+.brand:hover { text-decoration: none; }
+.bar nav a { color: var(--ink2); margin-left: 20px; font-size: 15px; }
+
+.page { max-width: 680px; margin: 0 auto; padding: 24px 16px 64px; }
+h1, h2, h3 { font-family: ui-serif, "New York", Charter, Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(40px, 8vw, 56px); line-height: 1.05; margin: 24px 0 16px; }
+h2 { font-size: 24px; line-height: 1.25; margin: 40px 0 8px; }
+.lede { font-size: 20px; color: var(--ink2); margin: 0 0 8px; }
+p, li { color: var(--ink2); }
+strong { color: var(--ink); font-weight: 600; }
+ul { padding-left: 20px; }
+li { margin: 10px 0; }
+
+.foot { text-align: center; color: var(--ink3); font-size: 14px; padding: 32px 16px 48px; border-top: 1px solid var(--hair); }
+.foot a { color: var(--ink3); }
+
+/* The landing page */
+.hero { text-align: center; padding: 40px 16px 0; }
+.hero img.icon { width: 112px; height: 112px; border-radius: 25px; filter: drop-shadow(0 10px 18px rgba(40, 30, 60, .22)); }
+.hero h1 { font-size: clamp(44px, 9vw, 88px); margin: 16px auto 16px; max-width: 900px; }
+.hero h1 em { font-style: normal; color: var(--glow); }
+.hero .lede { max-width: 640px; margin: 0 auto 28px; }
+.buy { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+.buy .price { color: var(--ink3); font-size: 15px; }
+.badge { display: inline-block; background: var(--ink); color: var(--paper); border-radius: 12px; padding: 12px 22px; font-weight: 600; }
+a.badge:hover { text-decoration: none; opacity: .92; }
+.shot { max-width: 1080px; margin: 48px auto 0; padding: 0 16px; }
+.shot img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 60px -20px rgba(40, 30, 60, .35), 0 0 0 1px var(--hair); }
+.rows { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.row { background: var(--card); border-radius: 14px; padding: 22px; box-shadow: 0 1px 0 var(--hair); }
+.row h3 { font-size: 20px; line-height: 1.25; margin: 0 0 6px; color: var(--ink); }
+.row p { margin: 0; font-size: 15px; }
